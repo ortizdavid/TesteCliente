@@ -20,3 +20,22 @@ Desafio técnico para cadastro e listagem de clientes desenvolvido com foco em s
 1. No terminal, dentro da pasta do projeto:
    ```bash
    dotnet run
+
+
+## 🧪 Como testar?
+
+Você pode validar as funcionalidades da API de duas formas:
+
+### 1. Via Scripts Bash (Recomendado para agilidade)
+Os scripts de automação de testes estão localizados na pasta `/scripts`. Eles utilizam `curl` para interagir com a API.
+
+```bash
+# Dar permissão de execução (apenas na primeira vez)
+chmod +x scripts/*.sh
+
+# Executar o cadastro de um cliente (POST)
+./scripts/create.sh
+
+# Executar a listagem de clientes (GET)
+./scripts/get.sh
+
