@@ -1,0 +1,17 @@
+# Pastas de compilação
+bin/
+obj/
+
+# Banco de dados local (SQLite)
+*.db
+*.db-shm
+*.db-wal
+
+# Configurações do VS Code e IDEs
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Publicação
+publish/
