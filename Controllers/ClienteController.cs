@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Models; // Certifique-se que o namespace da sua model está correto
+using Models; 
 
 namespace Controllers;
 
@@ -15,19 +15,15 @@ public class ClientesController : ControllerBase
         _context = context;
     }
 
-    //Listar clientes: GET /clientes
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Cliente>>> GetClientes()
     {
         return await _context.Clientes.ToListAsync();
     }
 
-    // Cadastrar cliente: POST /clientes
     [HttpPost]
     public async Task<ActionResult<Cliente>> PostCliente(Cliente cliente)
     {
-        // O [ApiController] já valida automaticamente o [EmailAddress] da Model.
-        // Só precisamos validar a regra de negócio de e-mail duplicado:
         
         var emailExiste = await _context.Clientes
             .AnyAsync(c => c.Email.ToLower() == cliente.Email.ToLower());
