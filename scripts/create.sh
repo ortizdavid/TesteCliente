@@ -2,7 +2,7 @@
 
 echo "Enviando requisição POST para cadastrar cliente..."
 
-curl -X POST http://localhost:5000/clientes \
+curl -X POST http://localhost:5154/clientes \
 -H "Content-Type: application/json" \
 -d '{
     "nome": "David Ortiz",
